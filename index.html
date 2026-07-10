@@ -1,31 +1,113 @@
-<!DOCTYPE html> 
-<link rel="stylesheet" href="/style.css">
-<link rel="stylesheet" href="/static/style.css">
-<link rel="icon" type="image/png" href="/static/favicon-16x16.png">
-<html> 
+<!DOCTYPE html>
+<html lang="en">
 <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FrequencyPrint</title>
-  </head>
-  <body> 
-    <h1>FrequencyPrint</h1> 
-    <h2>About</h2>
-    <p>FrequencyPrint is a tool that analyzes given audio files and identifies whether the file is deepfake-generated. This can
-    range from full-on generated audio to AI covers (those that have real instrumentals but are sung by an AI). </p>
-    <p>The main purpose of FrequencyPrint is to utilize AI to distinguish covers that have deepfake-generated vocals from actual music covers.
-    This is done by using Convolutional Neural Networks (CNNs) to detect artifacts inaudible to the human ear and not seen in real audio, using spectrograms of the audio files,
-    making it easier for the program to classify audio. </p>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="icon" type="image/png" href="/static/favicon-16x16.png">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <img class="hero-logo" src="/frequencyprint_logo.png" alt="FrequencyPrint logo">
+        <p class="eyebrow">Audio authenticity check</p>
+        <h1>FrequencyPrint</h1>
+        <p class="hero-text">
+          Upload a track, preview it, and get a clear prediction on whether the audio sounds real or AI-generated.
+        </p>
+      </div>
 
-   <!-- <h2> Examples </h2> -->
+      <div class="hero-stats" aria-label="Quick facts">
+        <div class="stat-card">
+          <span class="stat-label">Model</span>
+          <strong id="modelName">Loading...</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Device</span>
+          <strong id="deviceName">Loading...</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Status</span>
+          <strong id="backendStatus">Checking...</strong>
+        </div>
+      </div>
+    </section>
 
-    <h2> Try it Out! </h2>
-    <p> To try out FrequencyPrint, just upload an audio file by pressing the "Choose File" button below. Afterwards, you can press the "Run Prediction" button to get the CNN to scan the audio file and determine whether the song is fake or real.
-    <input type="file" id="audio" accept="audio/*"> 
-    <audio id="audioPlayer" controls></audio> 
+    <section class="workflow-grid">
+      <article class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="panel-kicker">Step 1</p>
+            <h2>Upload audio</h2>
+          </div>
+          <span class="panel-badge">Preview before prediction</span>
+        </div>
 
-    <div style="margin-top: 12px;"> 
-      <button id="predictBtn" type="button">Run Prediction</button> 
-      <p id="predictionResult"></p> 
-    </div> 
-    <script src="/static/main.js"></script> 
-  </body> 
+        <p class="panel-copy">Choose a local audio file, then review the file details before running a prediction.</p>
+
+        <label class="file-dropzone" for="audio">
+          <span class="dropzone-title">Choose an audio file</span>
+          <span class="dropzone-subtitle">WAV, MP3, and similar audio formats supported by the browser</span>
+          <input type="file" id="audio" accept="audio/*">
+        </label>
+
+        <div class="file-summary" id="fileSummary">
+          <span id="fileName">No file selected</span>
+          <span id="fileMeta">Select a file to see details here</span>
+        </div>
+
+        <div class="player-card">
+          <div class="player-header">
+            <span>Audio preview</span>
+            <button id="clearBtn" class="secondary-btn" type="button">Clear selection</button>
+          </div>
+          <audio id="audioPlayer" controls></audio>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="panel-kicker">Step 2</p>
+            <h2>Run prediction</h2>
+          </div>
+          <span class="panel-badge">FastAPI backend</span>
+        </div>
+
+        <p class="panel-copy">Once the file is loaded, send it to the backend and review the result in the summary panel.</p>
+
+        <div class="action-stack">
+          <button id="predictBtn" type="button">Run prediction</button>
+          <p id="predictionStatus" class="status-text">Upload a file to begin.</p>
+        </div>
+
+        <div class="result-card">
+          <div class="result-header">
+            <span>Prediction result</span>
+            <strong id="predictionResult">Waiting for analysis</strong>
+          </div>
+          <div class="result-grid">
+            <div>
+              <span class="result-label">Confidence</span>
+              <strong id="confidenceValue">--</strong>
+            </div>
+            <div>
+              <span class="result-label">Threshold</span>
+              <strong id="thresholdValue">--</strong>
+            </div>
+            <div>
+              <span class="result-label">Checkpoint</span>
+              <strong id="checkpointValue">--</strong>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="/static/main.js"></script>
+</body>
 </html>

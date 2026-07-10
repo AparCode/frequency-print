@@ -15,6 +15,8 @@ from models import ResNet18, ResNet34, SimpleCNN
 
 
 ROOT = Path(__file__).resolve().parent
+APP_TITLE = "FrequencyPrint API"
+SUPPORTED_MODELS = ["simplecnn", "resnet18", "resnet34"]
 
 CHECKPOINT_CANDIDATES = [
     ROOT / "checkpoints" / "current_ckpt" / "simplecnn_20260426_002627" / "best_ckpt.pth",
@@ -100,7 +102,7 @@ class InferenceService:
         }
 
 
-app = FastAPI(title="FrequencyPrint API")
+app = FastAPI(title=APP_TITLE)
 app.mount("/static", StaticFiles(directory=str(ROOT)), name="static")
 
 service: InferenceService | None = None
@@ -120,15 +122,40 @@ def read_index() -> FileResponse:
 @app.get("/health")
 def health() -> JSONResponse:
     if service is None:
-        return JSONResponse({"ok": False, "status": "starting"}, status_code=503)
+        return JSONResponse(
+            {
+                "ok": False,
+                "status": "starting",
+                "app": APP_TITLE,
+                "supported_models": SUPPORTED_MODELS,
+            },
+            status_code=503,
+        )
 
     return JSONResponse(
         {
             "ok": True,
             "status": "ready",
+            "app": APP_TITLE,
             "device": service.device,
             "model": service.model_name,
             "checkpoint": str(service.checkpoint_path),
+            "threshold": service.threshold,
+            "supported_models": SUPPORTED_MODELS,
+        }
+    )
+
+
+@app.get("/api/meta")
+def meta() -> JSONResponse:
+    return JSONResponse(
+        {
+            "app": APP_TITLE,
+            "description": "Upload an audio file to classify it as real or AI-generated.",
+            "upload_field": "audio",
+            "accepted_files": ["audio/*"],
+            "label_map": {"real": 1, "fake": 0},
+            "supported_models": SUPPORTED_MODELS,
         }
     )
 
