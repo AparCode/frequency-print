@@ -7,6 +7,7 @@ from pathlib import Path
 import pandas as pd
 import torch
 from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -103,6 +104,17 @@ class InferenceService:
 
 
 app = FastAPI(title=APP_TITLE)
+
+cors_origins = os.getenv("CORS_ALLOW_ORIGINS", "*")
+origin_list = [origin.strip() for origin in cors_origins.split(",") if origin.strip()]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origin_list or ["*"],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 app.mount("/static", StaticFiles(directory=str(ROOT)), name="static")
 
 service: InferenceService | None = None

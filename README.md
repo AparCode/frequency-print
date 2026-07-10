@@ -162,6 +162,16 @@ Some parameters:
 - `GET /health` reports whether the model is loaded and which checkpoint is active.
 - `POST /predict` accepts a form upload field named `audio` and returns a JSON prediction.
 
+## GitHub Pages Deployment Notes
+
+GitHub Pages hosts static files only, so your FastAPI server must run separately (for example on Render, Railway, Azure, or a VM).
+
+- The frontend now uses relative asset paths so CSS and JS load correctly on project pages.
+- If your backend is on another origin, open the page with an `api` query parameter:
+    - `https://<your-user>.github.io/<your-repo>/?api=https://<your-backend-domain>`
+- The frontend stores this API URL in local storage (`FP_API_BASE`) so you do not need to add it every time.
+- Backend CORS is controlled by `CORS_ALLOW_ORIGINS` (comma-separated list), defaulting to `*`.
+
 ## Other Notes
 
 - Real class predictions are treated as the positive class in the current server logic.

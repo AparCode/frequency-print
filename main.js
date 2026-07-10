@@ -16,6 +16,25 @@ const checkpointValue = document.getElementById('checkpointValue');
 let currentObjectUrl = null;
 let selectedAudioFile = null;
 
+function resolveApiBase() {
+    const queryApi = new URLSearchParams(window.location.search).get('api');
+    const storedApi = window.localStorage.getItem('FP_API_BASE');
+    const globalApi = window.FP_API_BASE;
+
+    if (queryApi) {
+        window.localStorage.setItem('FP_API_BASE', queryApi);
+    }
+
+    const base = queryApi || globalApi || storedApi || '';
+    return base.replace(/\/+$/, '');
+}
+
+const API_BASE = resolveApiBase();
+
+function buildApiUrl(path) {
+    return `${API_BASE}${path}`;
+}
+
 function getSelectedAudioFile() {
     return selectedAudioFile;
 }
@@ -68,7 +87,7 @@ async function getSelectedAudioBytes() {
 async function sendToBackEnd(file) {
     const data = new FormData();
     data.append('audio', file);
-    const response = await fetch('/predict', {
+    const response = await fetch(buildApiUrl('/predict'), {
         method: "POST",
         body: data
     });
@@ -85,7 +104,7 @@ window.getSelectedAudioBytes = getSelectedAudioBytes;
 
 async function loadBackendInfo() {
     try {
-        const response = await fetch('/health');
+        const response = await fetch(buildApiUrl('/health'));
         const data = await response.json();
 
         if (!response.ok || !data.ok) {
@@ -104,7 +123,9 @@ async function loadBackendInfo() {
         setBackendState('Unavailable', false);
         modelName.textContent = 'Unknown';
         deviceName.textContent = 'Unknown';
-        predictionStatus.textContent = 'Backend check failed: ' + error.message;
+        predictionStatus.textContent = API_BASE
+            ? 'Backend check failed: ' + error.message
+            : 'Backend not configured for static hosting. Add ?api=https://your-backend-url';
     }
 }
 
