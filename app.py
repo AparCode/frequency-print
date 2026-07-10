@@ -131,6 +131,26 @@ def read_index() -> FileResponse:
     return FileResponse(ROOT / "index.html")
 
 
+@app.get("/style.css")
+def read_style() -> FileResponse:
+    return FileResponse(ROOT / "style.css")
+
+
+@app.get("/main.js")
+def read_main_js() -> FileResponse:
+    return FileResponse(ROOT / "main.js")
+
+
+@app.get("/frequencyprint_logo.png")
+def read_logo() -> FileResponse:
+    return FileResponse(ROOT / "frequencyprint_logo.png")
+
+
+@app.get("/favicon-16x16.png")
+def read_favicon_16() -> FileResponse:
+    return FileResponse(ROOT / "favicon-16x16.png")
+
+
 @app.get("/health")
 def health() -> JSONResponse:
     if service is None:

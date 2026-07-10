@@ -33,6 +33,11 @@
 
 FrequencyPrint is a browser-based audio classifier that predicts whether an uploaded clip is real or AI-generated. The project uses spectrogram-based deep learning models trained in PyTorch, as well as a FastAPI backend for inference through a simple web UI.
 
+## In Action
+<p align="center">
+    <img width="1400" height="460" src="screenshot.png" alt="FrequencyPrint" />
+</p>
+
 ## Tech Stack
 
 - Backend: Python, FastAPI, Uvicorn
