@@ -21,7 +21,7 @@ SUPPORTED_MODELS = ["simplecnn", "resnet18", "resnet34"]
 
 CHECKPOINT_CANDIDATES = [
     ROOT / "checkpoints" / "current_ckpt" / "simplecnn_20260426_002627" / "best_ckpt.pth",
-    ROOT / "checkpoints" / "current_ckpt" / "resnet18_20260425_133316" / "best_ckpt.pth",
+    ROOT / "checkpoints" / "current_ckpt" / "resnet18_20260426_002654" / "best_ckpt.pth",
     ROOT / "checkpoints" / "current_ckpt" / "resnet34_20260426_002730" / "best_ckpt.pth"
 ]
 
