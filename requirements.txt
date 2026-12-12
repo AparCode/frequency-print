@@ -1,13 +1,24 @@
-numpy
-pandas
-torch
-torchvision
-torchaudio
-scikit-learn
-librosa
-soundfile
-matplotlib
-tqdm
-fastapi
-uvicorn
-python-multipart
+# FrequencyPrint runtime dependencies.
+# Versions below were validated on December 12, 2026 with Python 3.13 (Linux, CPU)
+# by installing this file into a fresh virtual environment and running the smoke tests.
+# For a GPU build, install the matching torch/torchvision/torchaudio from pytorch.org first.
+
+# Core ML and audio
+numpy==2.5.5
+pandas==3.1.2
+torch==2.15.0
+torchvision==0.29.2
+torchaudio==2.11.1
+scikit-learn==1.10.0
+librosa==1.0.1
+soundfile==0.14.0
+
+# Training, evaluation and reporting
+matplotlib==3.11.2
+tqdm==4.70.1
+tensorboard==2.22.0
+
+# Web inference API
+fastapi==0.168.0
+uvicorn==0.56.0
+python-multipart==0.0.34

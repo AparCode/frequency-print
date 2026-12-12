@@ -1,13 +1,27 @@
+# Datasets, audio and model artifacts (not redistributed; see README "Data and checkpoints")
 data/*
-venv
-logs/*
-old_logs/*
+yt_vids/*
+youtube_snippets/
+eval_artifacts/
 checkpoints/old/*
 checkpoints/current_ckpt/*
-__pycache__/
+checkpoint_debug.pth
+*.pth
+
+# Training logs and prediction exports
+logs/*
+old_logs/*
 preds_resnet18.csv
 preds_resnet34.csv
 preds_simplecnn.csv
-yt_vids/*
-checkpoint_debug.pth
-*.pth
+
+# Python environments and caches
+venv
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local configuration and editor settings
+.env
+.vscode/

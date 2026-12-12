@@ -1,0 +1,4 @@
+# Test-only dependencies (smoke tests use FastAPI's TestClient, which needs httpx).
+-r requirements.txt
+pytest==9.2.0
+httpx==0.29.0
